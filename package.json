@@ -1,0 +1,11 @@
+{
+  "name": "trilhas-inscricao",
+  "version": "1.0.0",
+  "description": "Formulário de inscrição com validação de telefone, e-mail, CPF e data de nascimento.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/validators.test.js tests/masks.test.js",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "license": "MIT"
+}
