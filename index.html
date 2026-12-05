@@ -1,63 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulário de inscrição no Programa Trilhas.">
+  <meta name="theme-color" content="#25349f">
+  <title>Formulário de inscrição · Programa Trilhas</title>
 
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-</style>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Inscrição Trilhas</title>
-
-    <link rel="stylesheet" href="style.css">
-
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div>
-    <h1>Formulário de inscrição</h1>
-    <p>preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
-    <h2>Informações do participante</h2>
-</div>
+  <main class="page">
+    <!-- Coluna do formulário ------------------------------------------- -->
+    <section class="form-side" aria-labelledby="titulo">
+      <div class="form-wrap">
+        <header class="intro">
+          <h1 id="titulo" class="intro__title">Formulário de inscrição</h1>
+          <p class="intro__text">Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
 
-<div class="formulario">
-    <label for="Nome completo">Nome completo</label>
-    <input type="nome completo" id="nome completo" name="nome completo" required>
+        <form id="form" class="form" novalidate>
+          <fieldset class="group">
+            <legend class="group__title">Informações do participante</legend>
 
-    <label for="data de nascimento">Data de nascimento</label>
-    <input type="date" id="nascimento" name="nascimento" required>
+            <div class="field" data-field>
+              <label class="field__label" for="nome">Nome completo</label>
+              <div class="field__control">
+                <input class="field__input" id="nome" name="nome" type="text" autocomplete="name" placeholder="Maria Silva" required data-validate="fullName">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="nome-erro" role="status"></p>
+            </div>
 
-    <label for="cpf">Cpf</label>
-    <input type="cpf" id="cpf" name="cpf" required>
+            <div class="field" data-field>
+              <label class="field__label" for="nascimento">Data de nascimento</label>
+              <div class="field__control">
+                <input class="field__input" id="nascimento" name="nascimento" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" required data-validate="birthDate" data-mask="date">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="nascimento-erro" role="status"></p>
+            </div>
 
-    <label for="sexo">Sexo</label>
-        <select id="sexo" name="sexo" required>
-        <option value="" disabled selected>Selecione...</option>
-        <option value="feminino">Feminino</option>
-        <option value="masculino">Masculino</option>
-        <option value="outro">Não-Binário</option>
-        <option value="nao_informar">Prefiro não informar</option>
-    </select>
+            <div class="field" data-field>
+              <label class="field__label" for="cpf">CPF</label>
+              <div class="field__control">
+                <input class="field__input" id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required data-validate="cpf" data-mask="cpf">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="cpf-erro" role="status"></p>
+            </div>
 
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
+            <div class="field" data-field>
+              <label class="field__label" for="sexo">Sexo</label>
+              <div class="field__control field__control--select">
+                <select class="field__input" id="sexo" name="sexo">
+                  <option value="" selected disabled>Selecione</option>
+                  <option>Feminino</option>
+                  <option>Masculino</option>
+                  <option>Outro</option>
+                  <option>Prefiro não informar</option>
+                </select>
+              </div>
+            </div>
 
-    <label for="telefone">Telefone</label>
-    <input type="number" id="telefone" name="telefone" pattern="[0-9]{10,11}" title="Digite apenas os números com DDD" required>
+            <div class="field" data-field>
+              <label class="field__label" for="email">E-mail</label>
+              <div class="field__control">
+                <input class="field__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com" required data-validate="email" spellcheck="false" autocapitalize="off">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="email-erro" role="status"></p>
+            </div>
 
-    <input type="checkbox" id="aceite" name="aceite" required>
-  <label for="aceite">
-    Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>.
-  </label>
+            <div class="field" data-field>
+              <label class="field__label" for="telefone">Telefone</label>
+              <div class="field__control">
+                <input class="field__input" id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" required data-validate="phone" data-mask="phone">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="telefone-erro" role="status"></p>
+            </div>
+          </fieldset>
+
+          <div class="field field--terms" data-field>
+            <label class="check">
+              <input type="checkbox" id="termos" name="termos" required>
+              <span class="check__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <span class="check__text">
+                Declaro que li e concordo com os <a href="#" class="link">Termos e Condições</a>
+                e com a <a href="#" class="link">Política de Privacidade</a>.
+              </span>
+            </label>
+            <p class="field__error" id="termos-erro" role="status"></p>
+          </div>
+
+          <div class="actions">
+            <button type="reset" class="btn btn--outline">Cancelar</button>
+            <button type="submit" class="btn btn--primary">Fazer inscrição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Coluna da ilustração ------------------------------------------- -->
+    <aside class="art-side" aria-label="Programa Trilhas">
+      <div class="art-side__pattern" aria-hidden="true"></div>
+      <div class="art-side__inner">
+        <img class="art-side__img" src="assets/ilustracao.svg" width="540" height="410"
+             alt="Ilustração de uma pilha de livros com notebook, lápis, mochila e controle de videogame">
+        <div class="brands">
+          <span class="brands__trilhas">
+            <img src="assets/logo-trilhas.svg" alt="" width="22" height="22">
+            trilhas
+          </span>
+          <span class="brands__divider" aria-hidden="true"></span>
+          <span class="brands__inova">INOVA<small>Maranhão</small></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Aviso flutuante -->
+  <div class="toast" role="alert" aria-live="assertive" data-toast hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>
+    <p data-toast-text></p>
   </div>
 
-  <div class="botoes">
+  <!-- Confirmação de envio -->
+  <dialog class="modal" id="sucesso" aria-labelledby="sucesso-titulo">
+    <div class="modal__seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h2 id="sucesso-titulo" class="modal__title">Inscrição realizada, <span data-success-name>participante</span>!</h2>
+    <p class="modal__text">
+      Recebemos seus dados. As próximas etapas do Programa Trilhas serão enviadas
+      para <strong data-success-email>—</strong>.
+    </p>
+    <form method="dialog">
+      <button class="btn btn--primary btn--block" type="submit">Concluir</button>
+    </form>
+  </dialog>
 
-    <button type="reset">Cancelar</button>
-    <button type="submit">Fazer inscrição</button>
-  </div>
-
-
+  <script src="js/validators.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
