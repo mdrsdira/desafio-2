@@ -96,7 +96,5 @@ npm run test:e2e    # 29 verificações no Chromium (precisa do pacote playwrigh
 
 ## Dupla
 
-| Integrante | GitHub |
-|---|---|
-| Paulo Victor Pimenta | `@usuario` |
-| Indira Medeiros | `@usuario` |
+- Paulo Victor Pimenta
+- Indira Medeiros
